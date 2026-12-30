@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario, Mi Amor ♥</title>
+    <!-- Fuentes románticas y elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #FFF9F6;
+            --primary: #8C2D38;
+            --primary-light: #B84A57;
+            --accent: #D4AF37;
+            --text: #3D2628;
+            --text-light: #70585A;
+            --card-bg: #FFFFFF;
+            --heart: #E05368;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(245, 203, 207, 0.4) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(247, 230, 201, 0.4) 0px, transparent 50%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Contenedor principal estilo carta interactiva */
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 12px 40px rgba(140, 45, 56, 0.08);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Detalle decorativo arriba */
+        .header-deco {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            color: var(--accent);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .heart-icon {
+            color: var(--heart);
+            font-size: 18px;
+            animation: pulse 1.6s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--primary);
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* ESTILO FOTO POLAROID */
+        .polaroid-container {
+            background: #ffffff;
+            padding: 12px 12px 24px 12px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.04);
+            transform: rotate(-1.5deg);
+            margin: 10px auto 25px auto;
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid-container:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+
+        .polaroid-photo-wrapper {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            background-color: #f0e6e6;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .polaroid-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            color: #2b1d1f;
+            margin-top: 14px;
+            line-height: 1;
+        }
+
+        /* Caja de la adivinanza */
+        .riddle-box {
+            background-color: #FFFBF9;
+            border: 1px dashed rgba(140, 45, 56, 0.25);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .riddle-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .riddle-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text);
+            font-style: italic;
+        }
+
+        /* Botón de pista */
+        .btn-clue {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 260px;
+            box-shadow: 0 4px 15px rgba(140, 45, 56, 0.25);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-clue:active {
+            transform: scale(0.97);
+        }
+
+        /* Sección de la pista oculta */
+        .clue-section {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-top: 0;
+        }
+
+        .clue-section.show {
+            max-height: 600px;
+            opacity: 1;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(140, 45, 56, 0.1);
+        }
+
+        .clue-box {
+            background-color: #FFF6F0;
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            border-radius: 0 12px 12px 0;
+            text-align: left;
+            margin-bottom: 15px;
+        }
+
+        .clue-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .clue-text {
+            font-size: 15px;
+            line-height: 1.5;
+            color: var(--text);
+        }
+
+        /* Foto extra cuando se revela la pista (ej. foto graciosa o del sitio) */
+        .bonus-photo-container {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .bonus-photo {
+            width: 100%;
+            height: auto;
+            max-height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        footer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="header-deco">
+            <span>✦</span>
+            <span class="heart-icon">♥</span>
+            <span>✦</span>
+        </div>
+
+        <h1>¡Feliz Aniversario!</h1>
+        <p class="subtitle">¿Pensabas que iba a ser tan fácil? ;)</p>
+
+        <!-- FOTO POLAROID DE PORTADA (EDITA LA URL DE LA IMAGEN) -->
+        <div class="polaroid-container">
+            <div class="polaroid-photo-wrapper">
+                <!-- Reemplaza "foto-nosotros.jpg" por la URL de vuestra foto favorita -->
+                <img src="foto-nosotros.jpg" alt="Nosotros" class="polaroid-img" onerror="this.src='https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&q=80&w=800'">
+            </div>
+            <div class="polaroid-caption">Tú y yo ♥</div>
+        </div>
+
+        <!-- ADIVINANZA PRINCIPAL -->
+        <div class="riddle-box">
+            <h2 class="riddle-title">Pista número 1:</h2>
+            <p class="riddle-text">
+                "No tengo puertas ni ventanas,<br>
+                pero guardo secretos a buen recaudo.<br>
+                Tienes que deslizarme para ver<br>
+                lo que te he preparado..."
+            </p>
+        </div>
+
+        <!-- BOTÓN INTERACTIVO -->
+        <button class="btn-clue" id="btnClue" onclick="revealClue()">
+            <span>💡 Necesito una pista extra</span>
+        </button>
+
+        <!-- SECCIÓN DE PISTA (OCULTA AL INICIO) -->
+        <div class="clue-section" id="clueSection">
+            <div class="clue-box">
+                <div class="clue-label">Pista Extra</div>
+                <p class="clue-text">
+                    Está en el lugar donde guardas aquello que te pones cuando hace más frío... ¡abre el cajón / armario!
+                </p>
+            </div>
+            
+            <!-- FOTO EXTRA (Pistas, detalle o foto cómplice) -->
+            <div class="bonus-photo-container">
+                <!-- Reemplaza "foto-pista.jpg" por otra foto divertida o del regalo -->
+                <img src="foto-pista.jpg" alt="Pista" class="bonus-photo" onerror="this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&q=80&w=600'">
+            </div>
+        </div>
+
+        <footer>
+            Con todo mi amor, hoy y siempre ✨
+        </footer>
+    </div>
+
+    <script>
+        function revealClue() {
+            const section = document.getElementById('clueSection');
+            const btn = document.getElementById('btnClue');
+            
+            if (!section.classList.contains('show')) {
+                section.classList.add('show');
+                btn.innerHTML = '<span>👀 ¡A buscar! ♥</span>';
+                btn.style.backgroundColor = 'var(--accent)';
+                btn.style.boxShadow = '0 4px 15px rgba(212, 175, 55, 0.3)';
+                
+                // Efecto de scroll suave en móviles si es necesario
+                setTimeout(() => {
+                    section.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 200);
+            }
+        }
+    </script>
+</body>
+</html>
